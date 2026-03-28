@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A07 Online Media — Full Throttle Enthusiast Content</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface-2: #1c1c1c;
+    --white: #ffffff;
+    --ghost: rgba(255,255,255,0.04);
+    --muted: rgba(255,255,255,0.35);
+    --dim: rgba(255,255,255,0.12);
+    --red: #e8200d;
+    --red-glow: rgba(232,32,13,0.15);
+    --red-dark: #b81a0b;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Barlow', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* === RED TOP STRIPE === */
+  .top-stripe {
+    height: 3px;
+    background: linear-gradient(90deg, var(--red) 0%, #ff4422 40%, var(--red) 80%, transparent 100%);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(14,14,14,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--dim);
+    transition: all 0.3s;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 12px; }
+
+  .nav-mark {
+    background: var(--red);
+    color: #fff;
+    padding: 4px 10px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1;
+  }
+
+  .nav-name {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--red) !important;
+    color: #fff !important;
+    padding: 8px 18px;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: #ff2a14 !important; transform: translateY(-1px); }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Tachometer background */
+  .hero .tach {
+    position: absolute;
+    right: -5%; top: 50%; transform: translateY(-50%);
+    width: 650px; height: 650px;
+    opacity: 0.04;
+  }
+
+  /* Diagonal racing stripe */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 180px;
+    width: 2px; height: 100%;
+    background: linear-gradient(180deg, transparent 0%, var(--red) 30%, var(--red) 70%, transparent 100%);
+    opacity: 0.08;
+    transform: skewX(-8deg);
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--red);
+    padding: 5px 14px;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0; animation: slideIn 0.6s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    max-width: 750px;
+    margin-bottom: 24px;
+    opacity: 0; animation: slideIn 0.6s 0.35s forwards;
+  }
+
+  .hero h1 .red { color: var(--red); }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 500px;
+    font-weight: 300;
+    margin-bottom: 32px;
+    opacity: 0; animation: slideIn 0.6s 0.5s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: none;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 4px;
+    transition: all 0.2s;
+    opacity: 0; animation: slideIn 0.6s 0.65s forwards;
+  }
+  .hero-cta:hover { color: #ff4422; border-color: #ff4422; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 2.5rem;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0; animation: slideIn 0.6s 1s forwards;
+  }
+
+  .scroll-line {
+    width: 30px; height: 1px;
+    background: var(--muted);
+    animation: pulse 2s infinite;
+  }
+
+  /* === SECTION DIVIDER === */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--dim) 20%, var(--dim) 80%, transparent);
+  }
+
+  /* === PROPERTIES SECTION === */
+  .properties-section {
+    padding: 6rem 2.5rem;
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--dim);
+  }
+
+  .section-tag {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .section-count {
+    font-family: var(--display);
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--dim);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* Property cards — full-width story blocks */
+  .prop-card {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    border: 1px solid var(--dim);
+    margin-bottom: 12px;
+    transition: all 0.35s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .prop-card:hover {
+    border-color: var(--red);
+    background: var(--red-glow);
+  }
+
+  .prop-card:hover .prop-number { color: var(--red); border-color: var(--red); }
+  .prop-card:hover .prop-arrow { opacity: 1; transform: translateX(0); }
+
+  .prop-number {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--dim);
+    display: flex; align-items: center; justify-content: center;
+    border-right: 1px solid var(--dim);
+    transition: all 0.35s;
+  }
+
+  .prop-content {
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .prop-main { }
+
+  .prop-category {
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cat-auto { color: var(--red); }
+  .cat-moto { color: #4a9edd; }
+
+  .prop-name {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .prop-story {
+    font-size: 14px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    max-width: 620px;
+  }
+
+  .prop-url {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  .prop-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 120px;
+  }
+
+  .prop-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+  }
+
+  .prop-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--dim);
+    color: var(--muted);
+  }
+
+  .prop-arrow {
+    font-family: var(--display);
+    font-size: 18px;
+    color: var(--red);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s;
+    margin-top: auto;
+  }
+
+  /* === ABOUT === */
+  .about-section {
+    padding: 6rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    border-top: 1px solid var(--dim);
+  }
+
+  .about-left { }
+
+  .about-text {
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  .about-text p + p { margin-top: 1.25rem; }
+
+  .about-text strong {
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+
+  .about-right { }
+
+  .founder-block {
+    border: 1px solid var(--dim);
+    padding: 1.75rem;
+    margin-bottom: 12px;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: var(--white);
+    display: block;
+  }
+  .founder-block:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: var(--ghost);
+  }
+
+  .founder-role {
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+
+  .founder-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .founder-bio {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .founder-linkedin {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.25);
+    transition: color 0.2s;
+  }
+  .founder-block:hover .founder-linkedin { color: var(--muted); }
+
+  /* === WORK WITH US === */
+  .work-section {
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--dim);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--dim);
+    margin-top: 3rem;
+  }
+
+  .work-item {
+    padding: 2.5rem 1.5rem;
+    border-right: 1px solid var(--dim);
+    transition: background 0.3s;
+  }
+  .work-item:last-child { border-right: none; }
+  .work-item:hover { background: var(--ghost); }
+
+  .work-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    color: var(--red);
+  }
+
+  .work-item h4 {
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .work-item p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* === CTA BANNER === */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    padding: 4rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  }
+
+  .cta-banner h2 {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    position: relative;
+  }
+
+  .cta-banner-sub {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 8px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-email-link {
+    display: flex; flex-direction: column; align-items: flex-end;
+    text-decoration: none; color: #fff;
+    position: relative;
+  }
+
+  .cta-email-link span:first-child {
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 6px;
+  }
+
+  .cta-email-link span:last-child {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .cta-email-link:hover span:last-child { border-color: #fff; }
+
+  /* === FOOTER === */
+  footer {
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--dim);
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: rgba(255,255,255,0.2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  footer a:hover { color: var(--muted); }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+
+  /* === ANIMATIONS === */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    nav { padding: 0.8rem 1.5rem; }
+    .nav-name { display: none; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero, .properties-section, .about-section, .work-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero { padding-top: 7rem; min-height: auto; padding-bottom: 4rem; }
+    .hero h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+    .prop-card { grid-template-columns: 1fr; }
+    .prop-number { display: none; }
+    .prop-content { grid-template-columns: 1fr; gap: 1rem; }
+    .prop-right { flex-direction: row; align-items: center; justify-content: flex-start; }
+    .about-section { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
+    .work-item { border-bottom: 1px solid var(--dim); }
+    .work-item:nth-child(2) { border-right: none; }
+    .cta-banner { flex-direction: column; gap: 2rem; text-align: center; }
+    .cta-email-link { align-items: center; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .section-count { display: none; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    .hero .tach { display: none; }
+  }
+
+  @media (max-width: 550px) {
+    .work-grid { grid-template-columns: 1fr; }
+    .work-item { border-right: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP STRIPE -->
+<div class="top-stripe"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <span class="nav-mark">A07</span>
+    <span class="nav-name">Online Media</span>
+  </div>
+  <div class="nav-links">
+    <a href="#properties">Properties</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Tachometer SVG -->
+  <svg class="tach" viewBox="0 0 500 500">
+    <circle cx="250" cy="250" r="230" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+    <circle cx="250" cy="250" r="200" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <!-- Major tick marks -->
+    <g id="ticks">
+      <line x1="250" y1="30" x2="250" y2="60" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(0 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(30 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(60 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(90 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(120 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(150 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(180 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(255,255,255,0.5)" stroke-width="2" transform="rotate(210 250 250)"/>
+      <!-- Redline zone -->
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(232,32,13,0.6)" stroke-width="3" transform="rotate(240 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(232,32,13,0.6)" stroke-width="3" transform="rotate(270 250 250)"/>
+      <line x1="250" y1="30" x2="250" y2="55" stroke="rgba(232,32,13,0.6)" stroke-width="3" transform="rotate(300 250 250)"/>
+    </g>
+    <!-- Needle -->
+    <line x1="250" y1="250" x2="250" y2="65" stroke="#e8200d" stroke-width="2.5" stroke-linecap="round" transform="rotate(255 250 250)"/>
+    <circle cx="250" cy="250" r="8" fill="#e8200d"/>
+    <circle cx="250" cy="250" r="4" fill="#0e0e0e"/>
+    <text x="250" y="310" fill="rgba(255,255,255,0.2)" font-size="12" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" letter-spacing="3">RPM × 1000</text>
+  </svg>
+
+  <div class="hero-tag">Full Throttle Enthusiast Media</div>
+  <h1>Content<br/>at <span class="red">redline.</span></h1>
+  <p class="hero-sub">
+    A07 Online Media owns and operates six automotive and powersports websites.
+    We're a small team of enthusiasts — owners, drivers, riders — building the best
+    content in the world for millions of passionate readers.
+  </p>
+  <a href="mailto:cars@a07online.com" class="hero-cta">
+    cars@a07online.com →
+  </a>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="properties-section" id="properties">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-tag">Our Properties</p>
+      <h2 class="section-title">Six destinations for<br/>the obsessed.</h2>
+    </div>
+    <span class="section-count">06</span>
+  </div>
+
+  <!-- STUTTCARS -->
+  <a href="https://www.stuttcars.com/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">01</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-auto">Automotive — Porsche</p>
+        <h3 class="prop-name">Stuttcars</h3>
+        <p class="prop-story">
+          The definitive Porsche resource on the web. Stuttcars covers every model from the original 356 through today's electric Taycan — with obsessively detailed buyer's guides, full production data, VIN decoders, color archives, and the most comprehensive motorsport coverage you'll find anywhere. In 2021, Stuttcars merged with Porsche Road & Race to bring together decades of interviews with racing drivers, engineers, and designers. A growing premium membership gives die-hard fans access to exclusive features written by some of the world's foremost Porsche historians.
+        </p>
+        <span class="prop-url">stuttcars.com</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">News</span>
+          <span class="prop-tag">Research</span>
+          <span class="prop-tag">Buyer's Guides</span>
+          <span class="prop-tag">Membership</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- CORVSPORT -->
+  <a href="https://www.corvsport.com/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">02</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-auto">Automotive — Corvette</p>
+        <h3 class="prop-name">CorvSport</h3>
+        <p class="prop-story">
+          The ultimate Corvette database — and we mean it. With thousands of pages covering every generation from C1 to C8, CorvSport is where Corvette owners and fans go to research model years, decode VINs, browse production statistics, and dive into the rich history of America's sports car. The site features year-by-year deep-dives, special edition guides, aftermarket mod resources, and a passionate community of Corvette owners who share their builds and stories. Premium members get access to exclusive editorial from leading Corvette historians.
+        </p>
+        <span class="prop-url">corvsport.com</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">Database</span>
+          <span class="prop-tag">History</span>
+          <span class="prop-tag">Community</span>
+          <span class="prop-tag">Membership</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- SUPERCARS.NET -->
+  <a href="https://www.supercars.net/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">03</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-auto">Automotive — Exotics</p>
+        <h3 class="prop-name">Supercars.net</h3>
+        <p class="prop-story">
+          One of the original supercar destinations on the internet. Supercars.net is a comprehensive encyclopedia of the world's most extraordinary automobiles — from vintage Ferraris and Lamborghinis to the latest hypercars pushing the boundaries of speed and engineering. Rich specifications, high-quality photography, and detailed editorial make it a trusted reference for exotic car enthusiasts, collectors, and anyone who dreams in horsepower.
+        </p>
+        <span class="prop-url">supercars.net</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">Specs</span>
+          <span class="prop-tag">Photography</span>
+          <span class="prop-tag">Reviews</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- SPORTS CAR DIGEST -->
+  <a href="https://sportscardigest.com/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">04</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-auto">Automotive — Racing Heritage</p>
+        <h3 class="prop-name">Sports Car Digest</h3>
+        <p class="prop-story">
+          For those who believe the best racing stories happened before downforce took over. Sports Car Digest celebrates the golden age of sports car racing with in-depth features, rare period photography, and coverage of the historic motorsport events that keep the spirit alive. From Le Mans retrospectives to concours coverage, the site is a labor of love for the history-obsessed — the kind of reader who can tell you who was driving car number 23 at Sebring in 1967.
+        </p>
+        <span class="prop-url">sportscardigest.com</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">History</span>
+          <span class="prop-tag">Photography</span>
+          <span class="prop-tag">Events</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- WEBBIKEWORLD -->
+  <a href="https://www.webbikeworld.com/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">05</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-moto">Powersports — Motorcycles</p>
+        <h3 class="prop-name">webBikeWorld</h3>
+        <p class="prop-story">
+          The internet's most trusted source for honest motorcycle gear reviews. For over two decades, webBikeWorld has been the place riders turn to before buying a helmet, jacket, gloves, or any piece of riding equipment. The site is known for its incredibly detailed, hands-on reviews — the kind where someone actually wears the gear for months before writing about it. Beyond gear, the site covers motorcycle news, riding guides, and industry trends for riders of all experience levels.
+        </p>
+        <span class="prop-url">webbikeworld.com</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">Gear Reviews</span>
+          <span class="prop-tag">Guides</span>
+          <span class="prop-tag">News</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- BEST BEGINNER MOTORCYCLES -->
+  <a href="https://www.bestbeginnermotorcycles.com/" target="_blank" class="prop-card reveal">
+    <div class="prop-number">06</div>
+    <div class="prop-content">
+      <div class="prop-main">
+        <p class="prop-category cat-moto">Powersports — New Riders</p>
+        <h3 class="prop-name">Best Beginner Motorcycles</h3>
+        <p class="prop-story">
+          The starting line for every new rider's journey. Best Beginner Motorcycles cuts through the overwhelm of choosing a first bike with curated recommendations, head-to-head comparisons, and practical guides written by experienced riders who remember exactly what it felt like to start out. From understanding engine sizes to picking the right riding gear, the site is designed to get new riders on two wheels with confidence.
+        </p>
+        <span class="prop-url">bestbeginnermotorcycles.com</span>
+      </div>
+      <div class="prop-right">
+        <div class="prop-tags">
+          <span class="prop-tag">Guides</span>
+          <span class="prop-tag">Comparisons</span>
+          <span class="prop-tag">New Riders</span>
+        </div>
+        <span class="prop-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-left reveal">
+    <p class="section-tag">Who We Are</p>
+    <h2 class="section-title" style="margin-bottom: 2rem;">Enthusiasts first.<br/>Everything else second.</h2>
+    <div class="about-text">
+      <p><strong>A07 Online Media started the way the best things do — as a passion project.</strong> Founded in 2016 by two friends in New York, the company grew from a single website into a network of six properties reaching millions of automotive and powersports enthusiasts every month.</p>
+      <p>We're not a faceless media conglomerate. We're a small team of car nuts, riders, and gearheads who happen to have tech careers during the day. We acquire and operate websites that we believe in — communities built by enthusiasts, for enthusiasts — and we invest in making them better with world-class content, deeper research, and premium membership experiences.</p>
+      <p>Our editorial team includes some of the most respected automotive historians, journalists, and subject-matter experts in the business. We partner with passionate creators who share our belief that the stories, the data, and the details matter.</p>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <p class="section-tag">Founders</p>
+    <a href="https://www.linkedin.com/in/1nickdellis/" target="_blank" class="founder-block">
+      <p class="founder-role">Co-Founder & CEO</p>
+      <h4 class="founder-name">Nick Dellis</h4>
+      <p class="founder-bio">
+        By day, an exec at Mercury.com. By night, deep in the weeds of A07 — chasing automotive stories, hunting down rare footage, and falling down history rabbit holes he hopes our readers love as much as he does. On weekends, there's nothing better than a quiet back road and a flat-six screaming at 9,000 rpm, the sound settling somewhere between the ears and the spine. Started A07 as a hobby that grew into something much bigger. Born and raised in Sydney, Australia. Now based in Long Island, New York — a long way from home, but the cars sound the same everywhere.
+      </p>
+      <span class="founder-linkedin">View on LinkedIn →</span>
+    </a>
+    <a href="https://www.linkedin.com/in/christos-tulumba/" target="_blank" class="founder-block">
+      <p class="founder-role">Co-Founder & COO</p>
+      <h4 class="founder-name">Christos Tulumba</h4>
+      <p class="founder-bio">
+        The engine behind A07's infrastructure, technology, and M&A — sourcing deals, spotting growth opportunities, and running due diligence with the same precision he applies to tuning his monster Ford Mustang. When he's not under the hood of the business, he's under the hood of something with a V8, or sideways in a go-kart pretending it's Spa. Based in Long Island, New York, where weekends are split between the garage and chasing three awesome kids who are almost fast enough to keep up.
+      </p>
+      <span class="founder-linkedin">View on LinkedIn →</span>
+    </a>
+  </div>
+</section>
+
+<!-- WORK WITH US -->
+<section class="work-section" id="work">
+  <div class="reveal">
+    <p class="section-tag">Work With Us</p>
+    <h2 class="section-title">Get involved.</h2>
+  </div>
+
+  <div class="work-grid reveal">
+    <div class="work-item">
+      <div class="work-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14V4a2 2 0 012-2h8a2 2 0 012 2v10M1 14h16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Advertise</h4>
+      <p>Reach millions of engaged enthusiasts across our automotive and powersports network.</p>
+    </div>
+    <div class="work-item">
+      <div class="work-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 13l4-4 3 3 5-5M14 7h-4v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>Partner</h4>
+      <p>Collaborate on sponsored content, brand stories, and integrated campaigns.</p>
+    </div>
+    <div class="work-item">
+      <div class="work-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <h4>Contribute</h4>
+      <p>Write for us. We're always looking for passionate voices who know their stuff.</p>
+    </div>
+    <div class="work-item">
+      <div class="work-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4h10a1 1 0 011 1v8a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zM3 5l6 4 6-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>Anything Else</h4>
+      <p>Have something in mind we haven't listed? We're always open to good ideas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contact">
+  <div>
+    <h2>Ready to reach<br/>our audience?</h2>
+    <p class="cta-banner-sub">Advertising · Content · Contributors · Partnerships — we'd love to hear from you.</p>
+  </div>
+  <a href="mailto:cars@a07online.com" class="cta-email-link">
+    <span>Email us at</span>
+    <span>cars@a07online.com →</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2016–2026 A07 Online Media, LLC · New York, USA</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/company/a07onlinemedia" target="_blank">LinkedIn</a>
+    <a href="mailto:cars@a07online.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 2px 12px rgba(0,0,0,0.5)' : 'none';
+  });
+</script>
+
+</body>
+</html>

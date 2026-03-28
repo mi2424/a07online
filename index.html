@@ -12,7 +12,7 @@
     --surface-2: #1c1c1c;
     --white: #ffffff;
     --ghost: rgba(255,255,255,0.04);
-    --muted: rgba(255,255,255,0.35);
+    --muted: rgba(255,255,255,0.7);
     --dim: rgba(255,255,255,0.12);
     --red: #e8200d;
     --red-glow: rgba(232,32,13,0.15);
@@ -58,7 +58,7 @@
     color: #fff;
     padding: 4px 10px;
     font-family: var(--display);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 2.5px;
     line-height: 1;
@@ -66,7 +66,7 @@
 
   .nav-name {
     font-family: var(--display);
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 500;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -76,7 +76,7 @@
   .nav-links { display: flex; gap: 2rem; align-items: center; }
 
   .nav-links a {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -89,7 +89,7 @@
   .nav-cta {
     background: var(--red) !important;
     color: #fff !important;
-    padding: 8px 18px;
+    padding: 10px 22px;
     font-weight: 600 !important;
     letter-spacing: 1.5px;
     transition: background 0.2s, transform 0.15s !important;
@@ -130,7 +130,7 @@
     background: var(--red);
     padding: 5px 14px;
     font-family: var(--display);
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
     text-transform: uppercase;
@@ -153,11 +153,11 @@
   .hero h1 .red { color: var(--red); }
 
   .hero-sub {
-    font-size: 16px;
+    font-size: 22px;
     line-height: 1.75;
     color: var(--muted);
-    max-width: 500px;
-    font-weight: 300;
+    max-width: 580px;
+    font-weight: 400;
     margin-bottom: 32px;
     opacity: 0; animation: slideIn 0.6s 0.5s forwards;
   }
@@ -165,7 +165,7 @@
   .hero-cta {
     display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--display);
-    font-size: 13px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -183,7 +183,7 @@
     position: absolute;
     bottom: 2.5rem; left: 2.5rem;
     display: flex; align-items: center; gap: 10px;
-    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
     color: var(--muted);
     opacity: 0; animation: slideIn 0.6s 1s forwards;
   }
@@ -214,7 +214,7 @@
 
   .section-tag {
     font-family: var(--display);
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 700;
     letter-spacing: 2.5px;
     text-transform: uppercase;
@@ -264,7 +264,7 @@
 
   .prop-number {
     font-family: var(--display);
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 300;
     color: var(--dim);
     display: flex; align-items: center; justify-content: center;
@@ -273,7 +273,7 @@
   }
 
   .prop-content {
-    padding: 2rem 2.5rem;
+    padding: 2.5rem 3rem;
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2rem;
@@ -284,7 +284,7 @@
 
   .prop-category {
     font-family: var(--display);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 2.5px;
     text-transform: uppercase;
@@ -305,18 +305,18 @@
   }
 
   .prop-story {
-    font-size: 14px;
+    font-size: 19px;
     line-height: 1.75;
-    color: rgba(255,255,255,0.5);
-    font-weight: 300;
-    max-width: 620px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    max-width: 720px;
   }
 
   .prop-url {
     display: block;
     margin-top: 12px;
     font-family: var(--display);
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: 1.5px;
     color: var(--muted);
@@ -335,11 +335,11 @@
   }
 
   .prop-tag {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 3px 8px;
+    padding: 4px 10px;
     background: rgba(255,255,255,0.05);
     border: 1px solid var(--dim);
     color: var(--muted);
@@ -347,7 +347,7 @@
 
   .prop-arrow {
     font-family: var(--display);
-    font-size: 18px;
+    font-size: 22px;
     color: var(--red);
     opacity: 0;
     transform: translateX(-8px);
@@ -367,24 +367,24 @@
   .about-left { }
 
   .about-text {
-    font-size: 15px;
+    font-size: 21px;
     line-height: 1.85;
-    color: rgba(255,255,255,0.45);
-    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
   }
 
   .about-text p + p { margin-top: 1.25rem; }
 
   .about-text strong {
-    color: rgba(255,255,255,0.75);
-    font-weight: 500;
+    color: rgba(255,255,255,0.95);
+    font-weight: 600;
   }
 
   .about-right { }
 
   .founder-block {
     border: 1px solid var(--dim);
-    padding: 1.75rem;
+    padding: 2.25rem;
     margin-bottom: 12px;
     transition: all 0.3s;
     text-decoration: none;
@@ -398,7 +398,7 @@
 
   .founder-role {
     font-family: var(--display);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -408,7 +408,7 @@
 
   .founder-name {
     font-family: var(--display);
-    font-size: 20px;
+    font-size: 26px;
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -416,16 +416,16 @@
   }
 
   .founder-bio {
-    font-size: 13px;
+    font-size: 18px;
     line-height: 1.7;
     color: var(--muted);
-    font-weight: 300;
+    font-weight: 400;
   }
 
   .founder-linkedin {
     display: inline-flex; align-items: center; gap: 6px;
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 500;
     letter-spacing: 1px;
     color: rgba(255,255,255,0.25);
@@ -456,7 +456,7 @@
   .work-item:hover { background: var(--ghost); }
 
   .work-icon {
-    width: 36px; height: 36px;
+    width: 44px; height: 44px;
     border: 1px solid var(--red);
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 16px;
@@ -465,7 +465,7 @@
 
   .work-item h4 {
     font-family: var(--display);
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -473,10 +473,10 @@
   }
 
   .work-item p {
-    font-size: 13px;
+    font-size: 18px;
     line-height: 1.65;
     color: var(--muted);
-    font-weight: 300;
+    font-weight: 400;
   }
 
   /* === CTA BANNER === */
@@ -509,10 +509,10 @@
   }
 
   .cta-banner-sub {
-    font-size: 13px;
-    opacity: 0.7;
+    font-size: 18px;
+    opacity: 0.85;
     margin-top: 8px;
-    font-weight: 300;
+    font-weight: 400;
     position: relative;
   }
 
@@ -524,7 +524,7 @@
 
   .cta-email-link span:first-child {
     font-family: var(--display);
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -534,7 +534,7 @@
 
   .cta-email-link span:last-child {
     font-family: var(--display);
-    font-size: 22px;
+    font-size: 28px;
     font-weight: 600;
     letter-spacing: 1px;
     border-bottom: 2px solid rgba(255,255,255,0.4);
@@ -548,7 +548,7 @@
     padding: 2rem 2.5rem;
     display: flex; justify-content: space-between; align-items: center;
     border-top: 1px solid var(--dim);
-    font-size: 11px;
+    font-size: 14px;
     color: rgba(255,255,255,0.2);
     letter-spacing: 1px;
   }
@@ -574,9 +574,13 @@
   }
 
   .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.animate-ready {
     opacity: 0;
     transform: translateY(24px);
-    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
   .reveal.visible {
     opacity: 1;
@@ -921,21 +925,29 @@
 </footer>
 
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+  // Scroll reveal - progressive enhancement
+  // Content is visible by default; JS adds animation class
+  var reveals = document.querySelectorAll('.reveal');
+  for (var i = 0; i < reveals.length; i++) {
+    reveals[i].classList.add('animate-ready');
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-  reveals.forEach(el => observer.observe(el));
+
+  for (var j = 0; j < reveals.length; j++) {
+    observer.observe(reveals[j]);
+  }
 
   // Nav shadow on scroll
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
+  window.addEventListener('scroll', function() {
+    var nav = document.querySelector('nav');
     nav.style.boxShadow = window.scrollY > 50 ? '0 2px 12px rgba(0,0,0,0.5)' : 'none';
   });
 </script>
